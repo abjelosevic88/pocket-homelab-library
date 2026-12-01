@@ -91,6 +91,8 @@ func (s *Server) Router() http.Handler {
 				api.Get("/pocket/search", core.SearchHandler(s.pocketSearch))
 				api.Get("/pocket/day/{date}", core.DayHandler(s.pocketDay))
 				api.Get("/pocket/widget", core.WidgetHandler(s.pocketWidget))
+				// the listed fields a reader that analyses may have (records.go, pocket:records)
+				api.Get(strings.TrimPrefix(core.RecordsPath, "/api/v1"), s.records().Handler())
 
 				s.routesCatalog(api)
 				s.routesScan(api)
